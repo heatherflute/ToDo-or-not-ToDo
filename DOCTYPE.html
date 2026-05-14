@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- SECTION: Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Todo App</title>
+
+    <!-- SECTION: Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- SECTION: Styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="gradient-mesh">
+    <div class="floating-shape" aria-hidden="true"></div>
+
+    <main class="app" aria-labelledby="app-title">
+      <!-- SECTION: Header -->
+      <header class="app__header">
+        <div class="app__title-group">
+          <h1 id="app-title" class="app__title">ToDo or not ToDo...</h1>
+          <div class="accent-line" aria-hidden="true"></div>
+        </div>
+
+        <section class="app__stats" aria-label="Todo counters">
+          <p class="stat stat--primary">
+            <span class="stat__label">Active</span>
+            <span class="stat__value" id="active-count">0</span>
+          </p>
+          <p class="stat">
+            <span class="stat__label">Completed</span>
+            <span class="stat__value" id="completed-count">0</span>
+          </p>
+          <p class="stat">
+            <span class="stat__label">Total</span>
+            <span class="stat__value" id="total-count">0</span>
+          </p>
+        </section>
+      </header>
+
+      <!-- SECTION: Form -->
+      <section class="card card--form shadow-soft" aria-label="Add a new task">
+        <form id="todo-form" class="todo-form" novalidate>
+          <label for="todo-input" class="todo-form__label"> Add a task: </label>
+
+          <div class="todo-form__row">
+            <input
+              id="todo-input"
+              name="todo"
+              class="todo-form__input"
+              type="text"
+              autocomplete="off"
+              minlength="3"
+              aria-describedby="todo-error"
+            />
+            <button type="submit" class="btn btn--primary">
+              <span class="btn__label">Add</span>
+            </button>
+          </div>
+
+          <p id="todo-error" class="todo-form__error" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- SECTION: Todo List -->
+      <section class="card card--list shadow-soft" aria-label="Todo list">
+        <header class="card__header">
+          <h2 class="card__title">Today&apos;s list</h2>
+          <button type="button" class="btn btn--ghost" id="clear-completed-btn">
+            Clear completed
+          </button>
+        </header>
+
+        <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+
+        <p id="empty-state" class="empty-state">
+          Your list is empty for now. Add a todo to get started.
+        </p>
+      </section>
+    </main>
+
+    <!-- SECTION: Scripts -->
+    <script src="script.js"></script>
+  </body>
+</html>
